@@ -32,8 +32,9 @@ public class TestController { // Đây là nơi tiếp nhận các yêu cầu(Re
         // Client sẽ gửi yêu câu theo đường dẫn http://localhost:8080/api/students theo phương thức GET
         // Server sẽ gọi phương thức handleRequest và  trả về chuỗi thông báo cho Client
     }
-     @RequestMapping(method = RequestMethod.PUT, value = "/api/students")
-    public String handleRequestPut(){
+     @RequestMapping(method = RequestMethod.PUT, value = "/api/students/{id}")
+    public String handleRequestPut(@PathVariable String id){
+         System.out.println("Request Param : "+id);
         return "Đã nhận được yêu cầu PUT gửi lên , đang tiến hành xử lý";
 
         // Client sẽ gửi yêu câu theo đường dẫn http://localhost:8080/api/students theo phương thức GET
